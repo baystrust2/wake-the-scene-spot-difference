@@ -4,7 +4,7 @@
 // so the picture visibly comes alive as the hunt progresses.
 import { SCENES, buildSceneObjects, diffCountForScene } from './scenes.js';
 import { buildRound, differenceAt, wakeForDifference } from './differences.js';
-import { VIEW_W, VIEW_H, LEFT_X, RIGHT_X, PANEL_Y, renderPanel, drawMarker, drawHintPulse, drawMistakeRipple, drawPanelFrame, drawMagnifier, panelPoint } from './render.js';
+import { VIEW_W, VIEW_H, LEFT_X, RIGHT_X, PANEL_Y, renderPanel, drawMarker, drawHintPulse, drawMistakeRipple, drawPanelFrame, drawPanelLabel, drawMagnifier, panelPoint } from './render.js';
 import { drawTopBar, drawBottomBar, PLAY_BUTTONS, drawMap, mapSceneAt, mapModeAt, drawComplete, completeButtonAt, drawPaused, drawFloatingTexts } from './ui.js';
 import { dailySeed, seedFromText } from './random.js';
 import { recordSceneResult, seedDemoProgress } from './storage.js';
@@ -261,6 +261,8 @@ function frame(now) {
     drawPanelFrame(ctx, RIGHT_X, 'CHANGED', true);
     ctx.drawImage(leftImg, LEFT_X, PANEL_Y);
     ctx.drawImage(rightImg, RIGHT_X, PANEL_Y);
+    drawPanelLabel(ctx, LEFT_X, 'ORIGINAL', false);
+    drawPanelLabel(ctx, RIGHT_X, 'CHANGED', true);
     for (const d of state.differences) {
       if (!d.found) continue;
       const fresh = Math.max(0, 0.6 - (t - d.foundAt));

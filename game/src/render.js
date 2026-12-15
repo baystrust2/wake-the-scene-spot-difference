@@ -70,6 +70,12 @@ export function drawPanelFrame(ctx, x, label, isRight) {
   ctx.beginPath(); ctx.roundRect(x - 6, PANEL_Y - 6, PANEL_W + 12, PANEL_H + 12, 14); ctx.fill();
   ctx.strokeStyle = isRight ? '#ffd166' : '#8ecae6'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.roundRect(x - 6, PANEL_Y - 6, PANEL_W + 12, PANEL_H + 12, 14); ctx.stroke();
+  ctx.restore();
+  void label;
+}
+
+export function drawPanelLabel(ctx, x, label, isRight) {
+  ctx.save();
   ctx.fillStyle = isRight ? '#ffd166' : '#8ecae6';
   ctx.beginPath(); ctx.roundRect(x + 10, PANEL_Y + 8, 118, 26, 8); ctx.fill();
   ctx.fillStyle = '#14213d'; ctx.font = 'bold 14px system-ui, sans-serif';
